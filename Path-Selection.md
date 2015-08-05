@@ -11,7 +11,7 @@ A note on some design decisions: I'm trying to make path selection as isolated a
 
 #### ```pathsel.h```
 * ```const smartlist_t *choose_onion_path(XXX)```
-* ```const node_t *choose_new_entry_guard(smartlist_t nodelist, smartlist_t current_guards, XXX)```
+* ```const node_t *choose_new_entry_guard(smartlist_t *nodelist, smartlist_t *current_guards, XXX)```
 * ```const node_t *choose_tor2web_rendezvous_node(XXX)```
 * ```
 

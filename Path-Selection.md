@@ -14,7 +14,7 @@ A note on some design decisions: I'm trying to make path selection as isolated a
    * ```const smartlist_t *choose_onion_path(XXX)```
    * ```const node_t *choose_new_entry_guard(smartlist_t *nodelist, smartlist_t *current_guards, XXX)```
    * ```const node_t *choose_tor2web_rendezvous_node(XXX)```
-* from routerlist.c:
+* from routerlist.c (rename these maybe too):
    * ```const node_t *router_choose_random_node(XXX)```
    * ```const node_t *node_sl_choose_by_bandwidth(XXX)```
 
@@ -37,7 +37,7 @@ A note on some design decisions: I'm trying to make path selection as isolated a
 * from routerlist.c:
    * ```static const node_t *smartlist_choose_node_by_bandwidth_weight(XXX)```
 
-Move: 
+Move:
 * circuitbuild.c
    * ap_stream_wants_exit() -> connection.c
 * routerlist.c

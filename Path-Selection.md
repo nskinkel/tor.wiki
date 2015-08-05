@@ -12,9 +12,27 @@ The goal here is to refactor the path selection code to have a more clear interf
 A note on some design decisions: I'm trying to make path selection as isolated as possible (within reason). With that in mind, the idea is that pathsel will only know about nodes, not cpaths. pathsel will take some args (tbd) and produce a smartlist of nodes. The caller can do what they want with this list; for circuits, that probably will mean calling a new function like cpath_from_smartlist or something.
 
 #### ```pathsel.h```
-* const smartlist_t *choose_onion_path(XXX)
-* const node_t *choose_entry_guard(XXX)
-* const node_t *choose_tor2web_rendezvous_node(XXX)
+* ```const smartlist_t *choose_onion_path(XXX)```
+* ```const node_t *choose_entry_guard(XXX)```
+* ```const node_t *choose_tor2web_rendezvous_node(XXX)```
 
 #### ```pathsel.c```
-* 
+* from circuitbuild.c:
+   * ```static const node_t *choose_good_exit(XXX)```
+   * ```static int count_acceptable_nodes(smartlist_t *routers)```
+   * ```static int circuits_can_use_ntor(XXX)```
+   * ```static XXX onion_extend_path(XXX)```
+   * ```static int new_route_len(XXX)```
+   * ```static int node_handles_some_port(XXX)```
+   * ```static const node_t *choose_good_exit_server_general(XXX)```
+   * ```static const node_t *choose_rendezvous_node(XXX)```
+   * ```static const node_t *choose_good_exit_server(XXX)```
+   * ```static void warn_if_last_router_excluded(XXX)```
+   * ```onion_choose_path_exit(XXX)``` (still needed?)
+   * ```static const node_t *choose_good_middle_server(XXX)```
+   * ```static const node_t *choose_good_entry_server(XXX)```
+   * ```static int onion_extend_path(XXX)```
+* from routerlist.c:
+   * 
+
+Move: ap_stream_wants_exit() -> connection.c
